@@ -24,6 +24,30 @@
           "value": "这项猜想询问，在不合并任何连通分量的前提下加边，经符号修正的加权键莫比乌斯多项式的每个伽马系数是否都不减。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph has the empty partition as its unique bottom and maximal element. Coincident pairs give a zero difference and admit all zero gamma coefficients in the common rank.",
+        "correspondence": {
+          "conclusion": "The ambient polynomial minus the subgraph polynomial, adjusted by the rank sign, equals an expansion in the gamma basis with every coefficient a nonnegative real number.",
+          "correspondence": "Finite labels preserve induced connectivity and weighted partitions. Weight bounds and refinement translate the order exactly, and the rank bounds the recurrence depth. The polynomial equation uses the source sign and the full gamma basis.",
+          "definitions": "Section 2 supplies the connected weighted partitions, their order, minimum and maximal elements, the lower-interval Möbius recurrence and the total-weight polynomial. The opening of Section 4 gives the real gamma basis and its nonnegative coefficient condition.",
+          "hypotheses": "The two simple graphs share all vertices. The edges of the second are contained in the first, and their connected-component partitions have equal block counts.",
+          "reviewer": "site-review-zsmYts4_NKk_U8nmKlWaOwXYaSZTnGtGMEPCaO3FHlI",
+          "scope": "The frozen target covers the separately numbered comparison of graph pairs in Conjecture 4.12, including disconnected and coincident graphs. The authors prove the perfectly labeled chordal case in Corollary 4.7.",
+          "source_statement": "Conjecture 4.12 item two on page 26 of the first arXiv version asserts gamma positivity of the signed Möbius polynomial difference for an ambient graph and a spanning subgraph with the same number of components."
+        },
+        "dependencies": "Mathlib supplies simple graphs, reachability, finite sets, natural recursion and real polynomials. The remaining constructions are defined directly from Sections 2 and 4 of the first arXiv version.",
+        "domains": "The vertex count is natural and the graphs use its finite vertex type. Block weights, exponents and basis indices are nonnegative integers. Möbius values are integers and the polynomial identity is over the reals.",
+        "evidence": {
+          "audit_sha256": "d7e7035225645084649e148ba43f7de5245e9f535f417d68439dc404d05d11b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1673fc462661e010315bc4e20926ad2365bdf1a79813f3c86e113bf91a0f827c"
+        },
+        "nonvacuity": "The premises hold for a three-vertex path contained in a triangle on those vertices. The weighted bond poset always contains the zero-weight singleton partition, and the gamma index set always contains zero.",
+        "preparer": "site-publication-abc74c7dd612c75333e751dadb23bb889cf23467",
+        "reviewer": "site-review-zsmYts4_NKk_U8nmKlWaOwXYaSZTnGtGMEPCaO3FHlI",
+        "source_sha256": "c7432f4627d7f4b93ed4fa4a186cb4ed2fcdfc398594db0a3740d9d171fff705",
+        "target_digest": "6f31b1963690351c9bc441128038e41606e429036e74de97778e41878e0686a6"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "abc74c7dd612c75333e751dadb23bb889cf23467",
         "sha256": "c7432f4627d7f4b93ed4fa4a186cb4ed2fcdfc398594db0a3740d9d171fff705"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f31b1963690351c9bc441128038e41606e429036e74de97778e41878e0686a6"
     }
   }
