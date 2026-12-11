@@ -16,10 +16,10 @@
         "en": {
           "statement": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components, and let $H$ be any spanning subgraph of $G$ with $k$ connected components. Set $d=n-k$. The conjecture asserts that there are real numbers $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$ such that\n$$\n(-1)^d\\bigl(\\mu_G(t)-\\mu_H(t)\\bigr)\n=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j},\n\\qquad \\gamma_j\\ge 0\\ \\text{for all }j.\n$$",
           "title": "Gamma positivity of differences of weighted bond Möbius polynomials",
-          "value": "The conjecture asks whether adding edges without merging connected components increases every gamma coefficient of the sign-adjusted weighted bond Möbius polynomial."
+          "value": "The conjecture asks whether every gamma coefficient of the sign-adjusted weighted bond Möbius polynomial is nondecreasing when edges are added without merging connected components."
         },
         "zh": {
-          "statement": "设 $G$ 是任意有 $n$ 个顶点、$k$ 个连通分量的有限简单图，$H$ 是 $G$ 的任意生成子图，也有 $k$ 个连通分量。令 $d=n-k$。猜想断言，存在实数 $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$，使得\n$$\n(-1)^d\\bigl(\\mu_G(t)-\\mu_H(t)\\bigr)\n=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j},\n\\qquad \\gamma_j\\ge 0\\ \\text{for all }j.\n$$",
+          "statement": "设 $G$ 是任意有 $n$ 个顶点、$k$ 个连通分量的有限简单图，$H$ 是 $G$ 的任意生成子图，也有 $k$ 个连通分量。令 $d=n-k$。猜想断言，存在实数 $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$，使得\n$$\n(-1)^d\\bigl(\\mu_G(t)-\\mu_H(t)\\bigr)\n=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j},\n\\qquad \\gamma_j\\ge 0\\quad (0\\le j\\le\\lfloor d/2\\rfloor).\n$$",
           "title": "加权键偏序集的莫比乌斯多项式之差的伽马正性",
           "value": "这项猜想询问，在不合并任何连通分量的前提下加边，经符号修正的加权键莫比乌斯多项式的每个伽马系数是否都不减。"
         }
@@ -32,8 +32,8 @@
         "locator": "Page 26 of the first arXiv version, the second part of Conjecture 4.12.",
         "path": "README.md",
         "prior_credit": "González D’León and Wachs posed the general conjecture and proved the case of perfectly labeled chordal graphs in Corollary 4.7.",
-        "revision": "e7138192230c17dceca5340e7bec3b80a0b9c33a",
-        "sha256": "57b6e264a3ac59d8bf0c1810a6c3dd841ae3e5efb97ee263325002b89e713d86"
+        "revision": "abc74c7dd612c75333e751dadb23bb889cf23467",
+        "sha256": "c7432f4627d7f4b93ed4fa4a186cb4ed2fcdfc398594db0a3740d9d171fff705"
       },
       "state": "preparing",
       "target_digest": "6f31b1963690351c9bc441128038e41606e429036e74de97778e41878e0686a6"
