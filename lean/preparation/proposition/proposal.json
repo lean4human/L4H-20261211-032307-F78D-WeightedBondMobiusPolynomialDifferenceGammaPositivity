@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G H : SimpleGraph (Fin n)),\n      let components (J : SimpleGraph (Fin n)) : Finset (Finset (Fin n)) :=\n        (Finset.univ : Finset (Fin n)).image fun v =>\n          (Finset.univ : Finset (Fin n)).filter fun w => J.Reachable v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components, and let $H$ be any spanning subgraph of $G$ with $k$ connected components. Set $d=n-k$.",
+      "id": "graph-pair",
+      "lean_fragment": "let d := n - (components G).card\n      H ≤ G →\n      (components H).card = (components G).card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $J=G$ or $H$, the weighted bond poset $P_J$ consists of partitions of the vertex set of $J$ into blocks that induce connected subgraphs, with an integer weight $w_B$ between $0$ and $|B|-1$ on each block $B$.",
+      "id": "weighted-partitions",
+      "lean_fragment": "let weightedPartitions (J : SimpleGraph (Fin n)) :\n          Finset (Finset (Finset (Fin n) × Fin (n + 1))) :=\n        (((Finset.univ : Finset (Fin n)).powerset.product\n          (Finset.univ : Finset (Fin (n + 1)))).powerset).filter fun p =>\n            (∀ v : Fin n, ∃! b : Finset (Fin n) × Fin (n + 1), b ∈ p ∧ v ∈ b.1) ∧\n            (∀ b ∈ p, b.2.val < b.1.card ∧\n              ∀ x y : (↑b.1 : Set (Fin n)),\n                (J.induce (↑b.1 : Set (Fin n))).Reachable x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weighted partition lies below another if its underlying partition refines the other one, and whenever an upper block $B$ is the union of $\\ell$ lower blocks $A_1,\\ldots,A_\\ell$, the difference $w_B-\\sum_{i=1}^{\\ell}w_{A_i}$ lies in $\\{0,\\ldots,\\ell-1\\}$.",
+      "id": "weighted-order",
+      "lean_fragment": "let refines (p q : Finset (Finset (Fin n) × Fin (n + 1))) : Prop :=\n        (∀ a ∈ p, ∃ b ∈ q, a.1 ⊆ b.1) ∧\n        (∀ b ∈ q,\n          let below := p.filter fun a => a.1 ⊆ b.1\n          let total := below.sum fun a => a.2.val\n          total ≤ b.2.val ∧ b.2.val + 1 ≤ total + below.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimum $\\hat{0}$ consists of singletons of weight zero.",
+      "id": "minimum",
+      "lean_fragment": "let bottom : Finset (Finset (Fin n) × Fin (n + 1)) :=\n        (Finset.univ : Finset (Fin n)).image fun v =>\n          ({v}, ⟨0, Nat.zero_lt_succ n⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximal elements are the allowed weightings of the connected-component partition.",
+      "id": "maximal-elements",
+      "lean_fragment": "((weightedPartitions J).filter fun p => p.image Prod.fst = components J).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite poset $P$ with minimum $\\hat{0}$, write $\\mu_P$ for its Möbius function, determined on lower intervals by\n$$\n\\mu_P(\\hat{0},\\hat{0})=1,\\qquad\n\\mu_P(\\hat{0},\\pi)=-\\sum_{\\hat{0}\\le\\rho<\\pi}\\mu_P(\\hat{0},\\rho)\n\\quad(\\pi>\\hat{0}).\n$$",
+      "id": "mobius-recursion",
+      "lean_fragment": "let mobius (J : SimpleGraph (Fin n)) :\n          ℕ → Finset (Finset (Fin n) × Fin (n + 1)) → ℤ :=\n        Nat.rec (motive := fun _ => Finset (Finset (Fin n) × Fin (n + 1)) → ℤ)\n          (fun p => if p = bottom then 1 else 0)\n          (fun _ previous p =>\n            if p = bottom then 1 else\n              -(((weightedPartitions J).filter fun q =>\n                p.card < q.card ∧ refines q p).sum previous))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph polynomial is\n$$\n\\mu_J(t)=\\sum_{\\pi\\in\\operatorname{Max}(P_J)}\n \\mu_{P_J}(\\hat{0},\\pi)\\,t^{w(\\pi)},\n\\qquad w(\\pi)=\\sum_{B\\in\\pi}w_B .\n$$",
+      "id": "mobius-polynomial",
+      "lean_fragment": "let mu (J : SimpleGraph (Fin n)) : Polynomial ℝ :=\n        ((weightedPartitions J).filter fun p => p.image Prod.fst = components J).sum\n          fun p => Polynomial.C (↑(mobius J n p) : ℝ) *\n            Polynomial.X ^ (p.sum fun b => b.2.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that there are real numbers $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$ such that\n$$\n(-1)^d\\bigl(\\mu_G(t)-\\mu_H(t)\\bigr)\n=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j},\n\\qquad \\gamma_j\\ge 0\\ \\text{for all }j.\n$$",
+      "id": "gamma-positivity",
+      "lean_fragment": "∃ gamma : Fin (d / 2 + 1) → ℝ,\n        (∀ j, 0 ≤ gamma j) ∧\n        (-1 : Polynomial ℝ) ^ d * (mu G - mu H) =\n          (Finset.univ : Finset (Fin (d / 2 + 1))).sum fun j =>\n            Polynomial.C (gamma j) * Polynomial.X ^ j.val *\n              (1 + Polynomial.X) ^ (d - 2 * j.val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-abc74c7dd612c75333e751dadb23bb889cf23467",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares any finite simple graph with each of its spanning subgraphs that has the same number of connected components. It defines the weighted bond poset and asks for a nonnegative gamma expansion of the signed difference of its Möbius polynomials.",
+      "credit": "Rafael S. González D’León and Michelle L. Wachs posed the conjecture and proved it for pairs of perfectly labeled chordal graphs in Corollary 4.7.",
+      "motivation": "The conjecture asks whether every gamma coefficient of the sign-adjusted weighted bond Möbius polynomial is nondecreasing when edges are added without merging connected components.",
+      "statement": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components, and let $H$ be any spanning subgraph of $G$ with $k$ connected components. Set $d=n-k$. The conjecture asserts that there are real numbers $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$ such that\n$$\n(-1)^d\\bigl(\\mu_G(t)-\\mu_H(t)\\bigr)\n=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j},\n\\qquad \\gamma_j\\ge 0\\ \\text{for all }j.\n$$",
+      "title": "Gamma positivity of differences of weighted bond Möbius polynomials"
+    },
+    "zh": {
+      "contribution": "形式化陈述比较任意有限简单图与其具有相同连通分量数的生成子图。它定义加权键偏序集及其莫比乌斯多项式，并询问经符号修正的差是否具有系数全为非负实数的伽马展开。",
+      "credit": "拉斐尔·冈萨雷斯·德莱昂和米歇尔·瓦克斯提出了这一猜想，并在推论四点七中证明了两图均为完美标号弦图的情形。",
+      "motivation": "这项猜想询问，在不合并任何连通分量的前提下加边，经符号修正的加权键莫比乌斯多项式的每个伽马系数是否都不减。",
+      "statement": "设 $G$ 是任意有 $n$ 个顶点、$k$ 个连通分量的有限简单图，$H$ 是 $G$ 的任意生成子图，也有 $k$ 个连通分量。令 $d=n-k$。猜想断言，存在实数 $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$，使得\n$$\n(-1)^d\\bigl(\\mu_G(t)-\\mu_H(t)\\bigr)\n=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j},\n\\qquad \\gamma_j\\ge 0\\quad (0\\le j\\le\\lfloor d/2\\rfloor).\n$$",
+      "title": "加权键偏序集的莫比乌斯多项式之差的伽马正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032307-F78D-WeightedBondMobiusPolynomialDifferenceGammaPositivity",
+  "review_scope": {
+    "boundary_cases": "The empty graph has the empty partition as its unique bottom and maximal element. Coincident pairs give a zero difference and admit all zero gamma coefficients in the common rank.",
+    "correspondence": {
+      "conclusion": "The ambient polynomial minus the subgraph polynomial, adjusted by the rank sign, equals an expansion in the gamma basis with every coefficient a nonnegative real number.",
+      "correspondence": "Finite labels preserve induced connectivity and weighted partitions. Weight bounds and refinement translate the order exactly, and the rank bounds the recurrence depth. The polynomial equation uses the source sign and the full gamma basis.",
+      "definitions": "Section 2 supplies the connected weighted partitions, their order, minimum and maximal elements, the lower-interval Möbius recurrence and the total-weight polynomial. The opening of Section 4 gives the real gamma basis and its nonnegative coefficient condition.",
+      "hypotheses": "The two simple graphs share all vertices. The edges of the second are contained in the first, and their connected-component partitions have equal block counts.",
+      "reviewer": "site-review-zsmYts4_NKk_U8nmKlWaOwXYaSZTnGtGMEPCaO3FHlI",
+      "scope": "The frozen target covers the separately numbered comparison of graph pairs in Conjecture 4.12, including disconnected and coincident graphs. The authors prove the perfectly labeled chordal case in Corollary 4.7.",
+      "source_statement": "Conjecture 4.12 item two on page 26 of the first arXiv version asserts gamma positivity of the signed Möbius polynomial difference for an ambient graph and a spanning subgraph with the same number of components."
+    },
+    "dependencies": "Mathlib supplies simple graphs, reachability, finite sets, natural recursion and real polynomials. The remaining constructions are defined directly from Sections 2 and 4 of the first arXiv version.",
+    "domains": "The vertex count is natural and the graphs use its finite vertex type. Block weights, exponents and basis indices are nonnegative integers. Möbius values are integers and the polynomial identity is over the reals.",
+    "nonvacuity": "The premises hold for a three-vertex path contained in a triangle on those vertices. The weighted bond poset always contains the zero-weight singleton partition, and the gamma index set always contains zero.",
+    "preparer": "site-publication-abc74c7dd612c75333e751dadb23bb889cf23467",
+    "reviewer": "site-review-zsmYts4_NKk_U8nmKlWaOwXYaSZTnGtGMEPCaO3FHlI",
+    "source_sha256": "c7432f4627d7f4b93ed4fa4a186cb4ed2fcdfc398594db0a3740d9d171fff705",
+    "target_digest": "6f31b1963690351c9bc441128038e41606e429036e74de97778e41878e0686a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafael S. González D’León",
+      "Michelle L. Wachs"
+    ],
+    "locator": "Page 26 of the first arXiv version, the second part of Conjecture 4.12.",
+    "path": "README.md",
+    "prior_credit": "González D’León and Wachs posed the general conjecture and proved the case of perfectly labeled chordal graphs in Corollary 4.7.",
+    "revision": "abc74c7dd612c75333e751dadb23bb889cf23467",
+    "sha256": "c7432f4627d7f4b93ed4fa4a186cb4ed2fcdfc398594db0a3740d9d171fff705"
+  },
+  "source_digest": "c7432f4627d7f4b93ed4fa4a186cb4ed2fcdfc398594db0a3740d9d171fff705",
+  "sources": {
+    "README.md": {
+      "sha256": "c7432f4627d7f4b93ed4fa4a186cb4ed2fcdfc398594db0a3740d9d171fff705"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (G H : SimpleGraph (Fin n)),\n      let components (J : SimpleGraph (Fin n)) : Finset (Finset (Fin n)) :=\n        (Finset.univ : Finset (Fin n)).image fun v =>\n          (Finset.univ : Finset (Fin n)).filter fun w => J.Reachable v w\n      let bottom : Finset (Finset (Fin n) × Fin (n + 1)) :=\n        (Finset.univ : Finset (Fin n)).image fun v =>\n          ({v}, ⟨0, Nat.zero_lt_succ n⟩)\n      let weightedPartitions (J : SimpleGraph (Fin n)) :\n          Finset (Finset (Finset (Fin n) × Fin (n + 1))) :=\n        (((Finset.univ : Finset (Fin n)).powerset.product\n          (Finset.univ : Finset (Fin (n + 1)))).powerset).filter fun p =>\n            (∀ v : Fin n, ∃! b : Finset (Fin n) × Fin (n + 1), b ∈ p ∧ v ∈ b.1) ∧\n            (∀ b ∈ p, b.2.val < b.1.card ∧\n              ∀ x y : (↑b.1 : Set (Fin n)),\n                (J.induce (↑b.1 : Set (Fin n))).Reachable x y)\n      let refines (p q : Finset (Finset (Fin n) × Fin (n + 1))) : Prop :=\n        (∀ a ∈ p, ∃ b ∈ q, a.1 ⊆ b.1) ∧\n        (∀ b ∈ q,\n          let below := p.filter fun a => a.1 ⊆ b.1\n          let total := below.sum fun a => a.2.val\n          total ≤ b.2.val ∧ b.2.val + 1 ≤ total + below.card)\n      let mobius (J : SimpleGraph (Fin n)) :\n          ℕ → Finset (Finset (Fin n) × Fin (n + 1)) → ℤ :=\n        Nat.rec (motive := fun _ => Finset (Finset (Fin n) × Fin (n + 1)) → ℤ)\n          (fun p => if p = bottom then 1 else 0)\n          (fun _ previous p =>\n            if p = bottom then 1 else\n              -(((weightedPartitions J).filter fun q =>\n                p.card < q.card ∧ refines q p).sum previous))\n      let mu (J : SimpleGraph (Fin n)) : Polynomial ℝ :=\n        ((weightedPartitions J).filter fun p => p.image Prod.fst = components J).sum\n          fun p => Polynomial.C (↑(mobius J n p) : ℝ) *\n            Polynomial.X ^ (p.sum fun b => b.2.val)\n      let d := n - (components G).card\n      H ≤ G →\n      (components H).card = (components G).card →\n      ∃ gamma : Fin (d / 2 + 1) → ℝ,\n        (∀ j, 0 ≤ gamma j) ∧\n        (-1 : Polynomial ℝ) ^ d * (mu G - mu H) =\n          (Finset.univ : Finset (Fin (d / 2 + 1))).sum fun j =>\n            Polynomial.C (gamma j) * Polynomial.X ^ j.val *\n              (1 + Polynomial.X) ^ (d - 2 * j.val)\n",
+    "state": "preparing",
+    "target_digest": "6f31b1963690351c9bc441128038e41606e429036e74de97778e41878e0686a6"
+  },
+  "target_id": "proposition"
+}
