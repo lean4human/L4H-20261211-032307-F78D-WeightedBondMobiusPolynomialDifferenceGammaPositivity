@@ -32,11 +32,11 @@
         "locator": "Page 26 of the first arXiv version, the second part of Conjecture 4.12.",
         "path": "README.md",
         "prior_credit": "González D’León and Wachs posed the general conjecture and proved the case of perfectly labeled chordal graphs in Corollary 4.7.",
-        "revision": "abc74c7dd612c75333e751dadb23bb889cf23467",
-        "sha256": "c7432f4627d7f4b93ed4fa4a186cb4ed2fcdfc398594db0a3740d9d171fff705"
+        "revision": "f4d4f2eaaf20037b727a6c7ca86ba66ac334d1ed",
+        "sha256": "797cc0c2e4a82acce512ea4983f17bd5eadf88d53062e3589cc54603409c89f5"
       },
       "state": "preparing",
-      "target_digest": "6f31b1963690351c9bc441128038e41606e429036e74de97778e41878e0686a6"
+      "target_digest": "9a9aca9cc041ac9b01205a805324849999715fc4278e1ebf1f7b26767354ae27"
     }
   }
 }
