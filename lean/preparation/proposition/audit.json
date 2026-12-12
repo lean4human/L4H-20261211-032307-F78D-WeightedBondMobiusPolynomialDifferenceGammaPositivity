@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On the empty vertex set the image has no classes, and on an edgeless vertex set every class is a singleton.",
+      "clause": "graph-domain",
+      "conclusion": "The image of reachable vertex sets deduplicates the equivalence classes and supplies the component count used by the statement.",
+      "definitions": "Relabeling any finite vertex set by Fin n preserves adjacency, induced connectivity, component counts and the weighted partitions.",
+      "dependencies": "Mathlib supplies SimpleGraph and reachability. Connected classes depend only on the given graph.",
+      "hypotheses": "The two graphs share the vertex type because a subgraph with the same finite vertex count is spanning.",
+      "nonvacuity": "Every finite vertex count has an edgeless graph, and every graph may be paired with itself.",
+      "quantifiers": "Lean ranges over every natural vertex count and every ordered pair of simple graphs on a set of that size.",
+      "scope_and_credit": "The graph domain is the one used by González D’León and Wachs in Section Two and Conjecture Four dot Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edge equality and disconnected graphs are allowed. The reachable classes are disjoint and nonempty, so the component count is at most the vertex count.",
+      "clause": "graph-pair",
+      "conclusion": "The sign and gamma basis both use the vertex count minus the component count of the supergraph, which is also the common rank.",
+      "definitions": "The pointwise graph order compares adjacency on the shared vertex type, so the left graph of the order is the spanning subgraph.",
+      "dependencies": "Edge inclusion refines the subgraph component partition into the supergraph component partition. Equal finite counts force the same component blocks.",
+      "hypotheses": "Lean requires edge inclusion and equality of component counts as two separate implications before requesting the gamma coefficients.",
+      "nonvacuity": "Graph equality satisfies both hypotheses. A triangle and a spanning path also satisfy them with proper edge inclusion.",
+      "quantifiers": "After choosing the common vertex count, the proposition quantifies over all supergraphs and all admissible spanning subgraphs.",
+      "scope_and_credit": "This is the spanning subgraph clause in the second numbered part of Conjecture Four dot Twelve, page twenty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton block must have weight zero. An empty block fails the weight bound even when its connectivity test is vacuous.",
+      "clause": "weighted-partitions",
+      "conclusion": "The accepted block sets are precisely the weighted connected partitions because each vertex occurs once and every accepted block is nonempty.",
+      "definitions": "Each block is a vertex subset paired with a natural weight. Strict inequality with its cardinality gives exactly the allowed nonnegative weights.",
+      "dependencies": "The bound set allows weights up through the vertex count before filtering. It includes every possible block weight.",
+      "hypotheses": "Every pair of vertices of a block must be reachable inside the induced graph, as required by the paper’s bond lattice.",
+      "nonvacuity": "The singleton partition always passes the filter, including the empty partition on the empty vertex set.",
+      "quantifiers": "The enumeration considers every finite set of weighted blocks and checks coverage with uniqueness at each vertex.",
+      "scope_and_credit": "This implements the induced weighted bond poset of Section Two, using the same block conditions for each graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One constituent block forces equal weights. On the empty partition both universal tests hold with no blocks to check.",
+      "clause": "weighted-order",
+      "conclusion": "The lower weight sum is at most the upper weight, and the upper weight plus one is at most that sum plus the number of constituent blocks.",
+      "definitions": "The filtered blocks inside each upper block are exactly its constituent lower blocks once the underlying refinement has been checked.",
+      "dependencies": "The arithmetic bounds express the integer difference interval without subtracting natural numbers that could truncate.",
+      "hypotheses": "The comparison is used on valid weighted partitions, where containment of a nonempty block in an upper block is unique.",
+      "nonvacuity": "Reflexivity holds by the one constituent block case. Merging two adjacent singletons permits either weight zero or weight one.",
+      "quantifiers": "For every lower block Lean requires some enclosing upper block, and checks the weight bounds for every upper block.",
+      "scope_and_credit": "Both refinement and the inclusive upper bound are the two order conditions stated by the authors in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no vertices the construction yields the empty partition, which is the only valid weighted partition in that case.",
+      "clause": "minimum",
+      "conclusion": "For each admissible upper block the constituent lower blocks are its vertices and their weight sum is zero, making the allowed weight bound automatic.",
+      "definitions": "The image of the singleton construction is the partition of the shared vertex set into distinct zero-weight singleton blocks.",
+      "dependencies": "The bottom definition is independent of edges and supplies the base case of the integer recurrence.",
+      "hypotheses": "A singleton is connected by the reflexivity of reachability and its size is strictly larger than zero.",
+      "nonvacuity": "Every graph gives a valid minimum, so the lower intervals used in the Möbius function have an actual starting element.",
+      "quantifiers": "The construction gives one block for each vertex and assigns the same zero weight to every such block.",
+      "scope_and_credit": "The bottom is exactly the explicit zero-weight singleton partition on page nine of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When each component is a singleton the unique maximal element is bottom. The same happens on the empty vertex set.",
+      "clause": "maximal-elements",
+      "conclusion": "The paper identifies the maximal elements with all component weightings. Their summation is therefore realized by this filter.",
+      "definitions": "Projecting each weighted block to its vertex set recovers the underlying partition used to recognize maximal elements.",
+      "dependencies": "The test uses the previously computed reachability classes and the connected-partition filter, which also guarantees valid weights.",
+      "hypotheses": "Connected blocks sit inside components, so the test permits the full component partition and every admissible weighting of it.",
+      "nonvacuity": "The component partition with every block given zero weight satisfies the filter on every finite graph.",
+      "quantifiers": "For each graph the polynomial sum ranges over every accepted weighted partition whose underlying blocks are its component classes.",
+      "scope_and_credit": "Section Two states this characterization for disconnected graphs, as well as its one-block form for connected graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty vertex set the depth is zero and bottom already gives one. At positive depth the bottom value is retained.",
+      "clause": "mobius-recursion",
+      "conclusion": "The function returns one at bottom and the negative sum of earlier lower values elsewhere. Depth n covers every chain since block counts lie between zero and n.",
+      "definitions": "Distinct comparable weighted partitions have different block counts since equal underlying block counts force identical blocks and then identical weights.",
+      "dependencies": "The recursive values and sums are integers, using the weighted-partition filter, the refinement predicate and the bound on block counts.",
+      "hypotheses": "Valid partitions cover the same finite vertex set. Strict comparison along a downward chain therefore increases block count by at least one.",
+      "nonvacuity": "On a graph containing an edge, a weighted block made from its endpoints can lie strictly above bottom, so the recurrence includes actual lower intervals.",
+      "quantifiers": "At any recursive step the sum ranges over all strictly lower weighted partitions of the chosen upper partition in the given graph.",
+      "scope_and_credit": "The recurrence specializes the authors’ Equation Two dot One to lower intervals with the designated minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty graph the unique term has exponent zero and coefficient one. Multiple contributions with a shared exponent add in the polynomial ring.",
+      "clause": "mobius-polynomial",
+      "conclusion": "The explicit integer-to-real embedding passes the computed signed coefficient to the real polynomial constant constructor and preserves its value.",
+      "definitions": "Each exponent is the sum of the weights of that maximal partition. The coefficient is its lower-interval Möbius value.",
+      "dependencies": "This uses the integer recurrence and the summed block weights with Mathlib real polynomial constants and powers of its indeterminate.",
+      "hypotheses": "The maximality filter is applied to valid weighted partitions, so the sum implements exactly the domain of the paper’s definition.",
+      "nonvacuity": "The zero-weight component partition provides a summand, and the edgeless graph gives the constant polynomial one.",
+      "quantifiers": "For each graph every admissible weighting of the component partition contributes a term, using the same recurrence in each coefficient.",
+      "scope_and_credit": "The graph polynomial is defined in Section Two on page ten. The explicit coefficient embedding is the sole revised Lean line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graph equality gives the zero difference with all coefficients zero. In rank zero the index set still contains the zeroth coefficient.",
+      "clause": "gamma-positivity",
+      "conclusion": "Both sides are polynomials. Lean takes the supergraph polynomial minus the subgraph polynomial, with the factor of negative one raised to the common rank.",
+      "definitions": "The index type contains exactly the integers from zero through the floor of half the common rank. Each summand uses the corresponding gamma basis element.",
+      "dependencies": "The upper index bound ensures that twice the index is at most the rank, so the natural exponent agrees with the written difference.",
+      "hypotheses": "Only the spanning and equal-component conditions precede the existential conclusion. No chordality, connectedness or labeling condition is imposed.",
+      "nonvacuity": "The hypotheses allow genuine edge addition within a component, as seen by extending a spanning three-vertex path to a triangle.",
+      "quantifiers": "For each admissible graph pair one real vector is required, and each of its coordinates must be nonnegative.",
+      "scope_and_credit": "The second numbered part is the authors’ general conjecture. Their Corollary Four dot Seven proves the perfectly labeled chordal case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "acb82e3951538ac72bb2e1f75a7da4583bd33ac3019c85c0c123cd663ccd1fc6",
+  "repository": "lean4human/L4H-20261211-032307-F78D-WeightedBondMobiusPolynomialDifferenceGammaPositivity",
+  "reviewer_operation": "site-review-ArEnUvWXdzKIYmoky0nJdzj9Uk6BcsZHozHEQzb17yA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page twenty-six supplies the entire second numbered part, including the same vertex count, same component count, subgraph direction, sign, subtraction order and gamma positivity. Section Two supplies the weighted bond order and the Möbius polynomial, and the opening of Section Four supplies the real nonnegative expansion. The preceding degree and symmetry results fix the rank used by the expansion. The authors’ numbering identifies this as an independently stated conjecture part, with the restricted chordal result credited separately.",
+  "source_digest": "797cc0c2e4a82acce512ea4983f17bd5eadf88d53062e3589cc54603409c89f5",
+  "target_id": "proposition"
+}
