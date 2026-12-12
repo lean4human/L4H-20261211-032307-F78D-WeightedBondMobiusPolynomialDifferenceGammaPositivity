@@ -34,7 +34,7 @@ def wishpool_target_prop : Prop := by
                 p.card < q.card ∧ refines q p).sum previous))
       let mu (J : SimpleGraph (Fin n)) : Polynomial ℝ :=
         ((weightedPartitions J).filter fun p => p.image Prod.fst = components J).sum
-          fun p => Polynomial.C (↑(mobius J n p) : ℝ) *
+          fun p => Polynomial.C (Int.cast (mobius J n p) : ℝ) *
             Polynomial.X ^ (p.sum fun b => b.2.val)
       let d := n - (components G).card
       H ≤ G →
