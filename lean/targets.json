@@ -24,6 +24,30 @@
           "value": "这项猜想询问，在不合并任何连通分量的前提下加边，经符号修正的加权键莫比乌斯多项式的每个伽马系数是否都不减。"
         }
       },
+      "review": {
+        "boundary_cases": "Graph equality and isolated vertices are covered. The empty graph gives the bottom partition as the unique maximal element and equal graphs allow the zero gamma vector.",
+        "correspondence": {
+          "conclusion": "The sign-adjusted difference in the order supergraph minus subgraph has a real gamma expansion with every coefficient nonnegative at the common rank.",
+          "correspondence": "Finite labels encode arbitrary finite vertex sets. A block-count bound justifies the depth of the integer recursion, and its coefficients enter the real polynomial ring by the canonical embedding.",
+          "definitions": "Section Two gives weighted connected partitions, their refinement order, extremal elements, integer Möbius recursion, and a weight generating polynomial.",
+          "hypotheses": "Both graphs are finite on one vertex set, edges of the subgraph lie in the supergraph, and the two connected-component counts agree.",
+          "reviewer": "site-review-ArEnUvWXdzKIYmoky0nJdzj9Uk6BcsZHozHEQzb17yA",
+          "scope": "The complete second numbered part of the general conjecture is covered, with the authors credited separately for their perfectly labeled chordal result.",
+          "source_statement": "González D’León and Wachs, first arXiv version, page twenty-six, second part of Conjecture Four dot Twelve."
+        },
+        "dependencies": "Section Two, especially Equation Two dot One and Proposition Two dot Four, and the gamma definition on page twenty fix the mathematical semantics. Mathlib provides graph reachability, finite sets, integer casts and polynomial operations.",
+        "domains": "Finite simple graphs on a common vertex set, natural block weights bounded by block size, integer Möbius values, and real polynomial and gamma coefficients.",
+        "evidence": {
+          "audit_sha256": "7e993fc439dd6ea064501c61291df6f183b1508479b5e5aabb071c51936eefdc",
+          "owner_pull_request": 2,
+          "proposal_sha256": "acb82e3951538ac72bb2e1f75a7da4583bd33ac3019c85c0c123cd663ccd1fc6"
+        },
+        "nonvacuity": "A graph may be paired with itself, and the triangle with a spanning path is a proper spanning pair with the same component count.",
+        "preparer": "site-publication-f4d4f2eaaf20037b727a6c7ca86ba66ac334d1ed",
+        "reviewer": "site-review-ArEnUvWXdzKIYmoky0nJdzj9Uk6BcsZHozHEQzb17yA",
+        "source_sha256": "797cc0c2e4a82acce512ea4983f17bd5eadf88d53062e3589cc54603409c89f5",
+        "target_digest": "9a9aca9cc041ac9b01205a805324849999715fc4278e1ebf1f7b26767354ae27"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "f4d4f2eaaf20037b727a6c7ca86ba66ac334d1ed",
         "sha256": "797cc0c2e4a82acce512ea4983f17bd5eadf88d53062e3589cc54603409c89f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9a9aca9cc041ac9b01205a805324849999715fc4278e1ebf1f7b26767354ae27"
     }
   }
